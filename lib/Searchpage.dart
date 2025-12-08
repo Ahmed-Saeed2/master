@@ -1,21 +1,19 @@
+import 'package:master/BookListScreen.dart';
 import 'package:flutter/material.dart';
 
-class Searchpage extends StatelessWidget{
+class Searchpage extends StatelessWidget {
   const Searchpage({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Icon(Icons.search,size: 30,color: Colors.grey,),
-          SizedBox(height: 20,),
-          Text('البحث',style: TextStyle(fontSize: 24,color: Colors.grey),)
-        ],
-      ),
+    return MaterialApp(
+      builder: (context, child) {
+        return Directionality(textDirection: TextDirection.rtl, child: child!);
+      },
+
+      title: 'Book List',
+      debugShowCheckedModeBanner: false,
+      home: BookListScreen(),
     );
-
-
   }
 }

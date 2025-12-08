@@ -1,52 +1,49 @@
-
+import 'package:master/BookListScreen.dart';
 import 'package:flutter/material.dart';
 import 'package:master/Accountpage.dart';
+import 'package:master/HomePage.dart';
 import 'package:master/Settingpage.dart';
-import 'HomePage.dart';
 import 'Searchpage.dart';
 
-class Indexpage extends StatefulWidget{
+class Indexpage extends StatefulWidget {
   const Indexpage({super.key});
 
   @override
-  State<Indexpage> createState() =>_IndexpageState();
+  State<Indexpage> createState() => _IndexpageState();
 }
 
-class _IndexpageState extends State<Indexpage>{
+class _IndexpageState extends State<Indexpage> {
   int _bottomNavbar = 0;
-  List<Widget>_pages=[
+  List<Widget> _pages = [
     Homepage(),
     Searchpage(),
     Settingpage(),
     Accountpage(),
-
+    BookListScreen(),
   ];
-  String _gettitle(int index){
-    switch(index){
+  String _gettitle(int index) {
+    switch (index) {
       case 0:
         return 'الصفحة الرئيسية';
       case 1:
-        return'صفحة البحث';
+        return 'صفحة البحث';
       case 2:
-        return'صفحة الاعدادات';
+        return 'صفحة الاعدادات';
       case 3:
-        return'صفحة الحساب';
-      default :
+        return 'صفحة الحساب';
+      default:
         return 'data';
     }
   }
 
   @override
-  Widget build(BuildContext context){
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(_gettitle(_bottomNavbar)),),
-      body: IndexedStack(
-        index: _bottomNavbar,
-        children: _pages,
-      ),
+      appBar: AppBar(title: Text(_gettitle(_bottomNavbar))),
+      body: IndexedStack(index: _bottomNavbar, children: _pages),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _bottomNavbar,
-        onTap: (index){
+        onTap: (index) {
           setState(() {
             _bottomNavbar = index;
           });
@@ -54,24 +51,13 @@ class _IndexpageState extends State<Indexpage>{
         selectedItemColor: Colors.blue[800],
         unselectedItemColor: Colors.grey[600],
 
-        items:[
-          BottomNavigationBarItem(
-              label: 'الرئيسية',icon: Icon(Icons.home)
-          ),
-          BottomNavigationBarItem(
-              label: 'البحث',icon: Icon(Icons.search)
-          ),
-          BottomNavigationBarItem(
-              label: 'الاعدادات',icon: Icon(Icons.settings)
-          ),
-          BottomNavigationBarItem(
-              label: 'الحساب',icon: Icon(Icons.account_box)
-          ),
+        items: [
+          BottomNavigationBarItem(label: 'الرئيسية', icon: Icon(Icons.home)),
+          BottomNavigationBarItem(label: 'البحث', icon: Icon(Icons.search)),
+          BottomNavigationBarItem(label: 'الاعدادات',icon: Icon(Icons.settings)),
+          BottomNavigationBarItem(label: 'الحساب', icon: Icon(Icons.account_box),),
         ],
       ),
-
     );
   }
-
-
 }
